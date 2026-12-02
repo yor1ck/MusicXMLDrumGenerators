@@ -1,0 +1,11 @@
+<div class="backdrop" (click)="onCancel()"></div>
+<dialog open>
+    <h2>Choose base fragments</h2>
+    <div class="list">
+        @for (base of bases; track base.id) {
+        <div class="card" (click)="onImageClick(base.id)">
+            <img [src]="base.image" width="400" height="300" />
+        </div>
+        }
+    </div>
+</dialog>

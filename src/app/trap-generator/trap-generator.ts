@@ -19,15 +19,15 @@ export class TrapGenerator {  private http = inject(HttpClient);
     let dataPayload : TrapRequest= {
   "fragmentBases": [
     {
-      "id": 2,
+      "baseId": 2,
       "probability": 2
     },
     {
-      "id": 3,
+      "baseId": 3,
       "probability": 2
     },
     {
-      "id": 7,
+      "baseId": 7,
       "probability": 1
     }
   ],

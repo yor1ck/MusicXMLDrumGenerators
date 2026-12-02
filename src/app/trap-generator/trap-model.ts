@@ -17,8 +17,8 @@ export interface TrapSimpleNoteRequest {
     id: string,
     probability: number,
 }
-export interface TrapBaseFragmentRequest {
-    id: number,
+export interface TrapBaseFragmentRequest {    
+    baseId : number
     probability: number,
 }
 export interface TrapMelodyFragmentRequest {
@@ -29,15 +29,15 @@ export const initialTrapData: TrapRequest =
 {
   "fragmentBases": [
     {
-      "id": 2,
+      "baseId" : 2,
       "probability": 2
     },
     {
-      "id": 3,
+      "baseId" : 3,
       "probability": 2
     },
     {
-      "id": 7,
+      "baseId" : 7,
       "probability": 1
     }
   ],

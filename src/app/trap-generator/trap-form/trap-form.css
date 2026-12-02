@@ -11,6 +11,13 @@ form {
   flex-direction: row;
   flex-wrap: wrap;
 }
+.fragment {
+  border: solid 1px;
+  border-radius: 4px;
+  border-color: #ffca99;
+  margin: 0.5rem;
+  padding: 0.3rem;
+}
 .control,
 fieldset {
   margin: 0.5rem 0;
@@ -29,16 +36,20 @@ fieldset {
 
 .control input {
   border: 1px solid #7e748a;
-  background-color: #948c9e;
+  background-color: #bbadcc;
   color: #1d1420;
 }
 .control input {
   display: inline-block;
   width: 4rem;
 }
+.control .title-input {
+  display: inline-block;
+  width: 100%;
+}
 .control select {
   border: 1px solid #7e748a;
-  background-color: #948c9e;
+  background-color: #bbadcc;
   color: #1d1420;
 }
 
@@ -108,6 +119,6 @@ select.ng-invalid.ng-touched.ng-dirty {
 }
 .loop-img {
   width: 6rem;
-  margin: 1rem 1rem;
+  margin: 0.5rem;
   border-radius: 4px;
 }

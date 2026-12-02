@@ -1,7 +1,7 @@
 <form>
     <div class="control">
         <label for="title">Title</label>
-        <input id="title" type="text" [formField]="trapGeneratorForm.title" />
+        <input class="title-input" id="title" type="text" [formField]="trapGeneratorForm.title" />
     </div>
     <div class="trap-grid">
         <div class="trap-column">
@@ -65,7 +65,7 @@
             </fieldset>
             <fieldset>
                 <legend>Instruments</legend>
-                <button type="button" class="button button-long" (click)="addInstrument()">+ Add Instrument</button>
+                <button type="button" class="button button-long" (click)="onAddInstrument()">+ Add Instrument</button>
                 @for (instrument of trapGeneratorForm.notesProbabilities; track $index) {
                 <div class="trap-instrument">
                     <div class="control">
@@ -100,7 +100,7 @@
                     </div>
                     }
                     <div class="button-remove-holder">
-                        <button type="button" class="button button-remove" (click)="removeInstrument($index)">Remove
+                        <button type="button" class="button button-remove" (click)="onRemoveInstrument($index)">Remove
                             Instrument</button>
                     </div>
                 </div>
@@ -110,16 +110,19 @@
         <div class="trap-column">
             <fieldset>
                 <legend>Bases fragments</legend>
+                <button type="button" class="button button-long" (click)="onOpenAddBase()">
+                    Add base fragments
+                </button>
                 <div class="trap-flex">
-                    @for (base of trapGeneratorForm.fragmentBases; track $index){
-                    <div class="trap-flex">
-                        <img [src]="'images/trap/bases/'+ ($index+1) + '.png'" class="loop-img" />
+                    @for (base of trapGeneratorForm.fragmentBases; track $index ){
+                    <div class="fragment trap-flex">
+                        <img [src]="'images/trap/bases/'+ base.baseId().value() + '.png'" class="loop-img" />
                         <div class="control">
-                            <label [for]="'base'+$index">Probability</label>
-                            <input type="number" [id]="'base'+$index"
-                                [formField]="trapGeneratorForm.notesProbabilities[$index].probability" />
+                            <label [for]="'base'+base.baseId().value()">Probability</label>
+                            <input type="number" [id]="'base'+base.baseId().value()"
+                                [formField]="trapGeneratorForm.fragmentBases[$index].probability" />
                         </div>
-                        @let probabilityField = trapGeneratorForm.notesProbabilities[$index].probability;
+                        @let probabilityField = trapGeneratorForm.fragmentBases[$index].probability;
                         @if (probabilityField().invalid() && probabilityField().touched()) {
                         <div>
                             @for (error of probabilityField().errors(); track error.kind) {
@@ -127,6 +130,10 @@
                             }
                         </div>
                         }
+                        <div class="button-remove-holder">
+                            <button type="button" class="button button-remove"
+                                (click)="onRemoveBaseFragment(base.baseId().value())">X</button>
+                        </div>
                     </div>
                     }
                 </div>
@@ -148,3 +155,6 @@
             pattern</button>
     </p>
 </form>
+@if (isAddingBase) {
+<app-trap-add-base (imageSelected)="onAddBaseFragment($event)" (close)="onCloseAddBase()" />
+}
