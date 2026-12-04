@@ -140,9 +140,39 @@
             </fieldset>
             <fieldset>
                 <legend>Melodies fragments</legend>
+                <button type="button" class="button button-long" (click)="onOpenAddMelody()">
+                    Add melody fragments
+                </button>
+                <div class="trap-flex">
+                    @for (melody of trapGeneratorForm.fragmentMelodies; track $index ){
+                    <div class="fragment trap-flex">
+                        <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
+                        <div class="control">
+                            <label [for]="'melody'+melody.id().value()">Probability</label>
+                            <input type="number" [id]="'melody'+melody.id().value()"
+                                [formField]="trapGeneratorForm.fragmentMelodies[$index].probability" />
+                        </div>
+                        @let probabilityField = trapGeneratorForm.fragmentMelodies[$index].probability;
+                        @if (probabilityField().invalid() && probabilityField().touched()) {
+                        <div>
+                            @for (error of probabilityField().errors(); track error.kind) {
+                            <div class="error-message">{{ error.message }}</div>
+                            }
+                        </div>
+                        }
+                        <div class="button-remove-holder">
+                            <button type="button" class="button button-remove"
+                                (click)="onRemoveMelodyFragment(melody.id().value())">X</button>
+                        </div>
+                    </div>
+                    }
+                </div>
             </fieldset>
             <fieldset>
-                <legend>Locked fragments</legend>
+                <legend>Locked bases</legend>
+            </fieldset>
+            <fieldset>
+                <legend>Locked melodies</legend>
             </fieldset>
         </div>
     </div>
@@ -156,5 +186,8 @@
     </p>
 </form>
 @if (isAddingBase) {
-<app-trap-add-base (imageSelected)="onAddBaseFragment($event)" (close)="onCloseAddBase()" />
+<app-trap-add-base (baseSelected)="onAddBaseFragment($event)" (close)="onCloseAddBase()" />
+}
+@if (isAddingMelody) {
+<app-trap-add-melody (melodySelected)="onAddMelodyFragment($event)" (close)="onCloseAddMelody()" />
 }

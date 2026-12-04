@@ -10,10 +10,10 @@ import { TrapFragment } from '../trap-fragments-model';
 export class TrapAddBase {
   
   close = output<void>();
-  imageSelected = output<number>();
+  baseSelected = output<number>();
   bases : TrapFragment[]=[];
   onImageClick(id:number) {
-  this.imageSelected.emit(id);
+  this.baseSelected.emit(id);
 }
   onCancel() {  
       this.close.emit();

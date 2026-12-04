@@ -1,0 +1,33 @@
+dialog {
+  width: 90%;
+  max-width: 30rem;
+  background-color: #433352;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  padding: 1rem;
+  top: 5rem;
+}
+h2 {
+  margin: 0;
+  color: #d0c2e1;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  margin: 0.5rem;
+  object-fit: cover;
+  display: block;
+}

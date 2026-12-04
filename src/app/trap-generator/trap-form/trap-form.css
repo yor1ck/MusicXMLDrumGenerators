@@ -89,6 +89,8 @@ select.ng-invalid.ng-touched.ng-dirty {
 }
 .button-remove-holder {
   text-align: center;
+  display: flex;
+  align-items: center;
 }
 .button {
   background-color: #543d6e;
@@ -99,6 +101,8 @@ select.ng-invalid.ng-touched.ng-dirty {
   background-color: #7a5e9b;
 }
 .button-remove {
+  margin: 0;
+  padding: 0.5rem;
   background-color: transparent;
   color: #ffca99;
 }
