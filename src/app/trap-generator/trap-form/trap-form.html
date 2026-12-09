@@ -43,6 +43,7 @@
                 <div class="control">
                     <label for="snare-type">Snare type</label>
                     <select id="snare-type" [formField]="trapGeneratorForm.snare">
+                        <option value="None">None</option>
                         <option value="Backbeat">Backbeat</option>
                         <option value="HalfTime">Half time</option>
                         <option value="WholeTime">Whole time</option>
@@ -116,10 +117,10 @@
                 <div class="trap-flex">
                     @for (base of trapGeneratorForm.fragmentBases; track $index ){
                     <div class="fragment trap-flex">
-                        <img [src]="'images/trap/bases/'+ base.baseId().value() + '.png'" class="loop-img" />
+                        <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
                         <div class="control">
-                            <label [for]="'base'+base.baseId().value()">Probability</label>
-                            <input type="number" [id]="'base'+base.baseId().value()"
+                            <label [for]="'base'+base.id().value()">Probability</label>
+                            <input type="number" [id]="'base'+base.id().value()"
                                 [formField]="trapGeneratorForm.fragmentBases[$index].probability" />
                         </div>
                         @let probabilityField = trapGeneratorForm.fragmentBases[$index].probability;
@@ -132,7 +133,7 @@
                         }
                         <div class="button-remove-holder">
                             <button type="button" class="button button-remove"
-                                (click)="onRemoveBaseFragment(base.baseId().value())">X</button>
+                                (click)="onRemoveBaseFragment(base.id().value())">X</button>
                         </div>
                     </div>
                     }
@@ -170,9 +171,63 @@
             </fieldset>
             <fieldset>
                 <legend>Locked bases</legend>
+                <button type="button" class="button button-long" (click)="onOpenAddLockedBase()">
+                    Add locked base fragments
+                </button>
+                <div class="trap-flex">
+                    @for (base of trapGeneratorForm.lockedBases; track $index ){
+                    <div class="fragment trap-flex">
+                        <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
+                        <div class="control">
+                            <label [for]="'base'+base.id().value()">Beat</label>
+                            <input type="number" [id]="'base'+base.id().value()"
+                                [formField]="trapGeneratorForm.lockedBases[$index].beat" />
+                        </div>
+                        @let beatField = trapGeneratorForm.lockedBases[$index].beat;
+                        @if (beatField().invalid() && beatField().touched()) {
+                        <div>
+                            @for (error of beatField().errors(); track error.kind) {
+                            <div class="error-message">{{ error.message }}</div>
+                            }
+                        </div>
+                        }
+                        <div class="button-remove-holder">
+                            <button type="button" class="button button-remove"
+                                (click)="onRemoveLockedBaseFragment(base.beat().value(),base.id().value())">X</button>
+                        </div>
+                    </div>
+                    }
+                </div>
             </fieldset>
             <fieldset>
                 <legend>Locked melodies</legend>
+                <button type="button" class="button button-long" (click)="onOpenAddLockedMelody()">
+                    Add locked melody fragments
+                </button>
+                <div class="trap-flex">
+                    @for (melody of trapGeneratorForm.lockedMelodies; track $index ){
+                    <div class="fragment trap-flex">
+                        <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
+                        <div class="control">
+                            <label [for]="'melody'+melody.id().value()">Beat</label>
+                            <input type="number" [id]="'melody'+melody.id().value()"
+                                [formField]="trapGeneratorForm.lockedMelodies[$index].beat" />
+                        </div>
+                        @let melodyField = trapGeneratorForm.lockedMelodies[$index].beat;
+                        @if (melodyField().invalid() && melodyField().touched()) {
+                        <div>
+                            @for (error of melodyField().errors(); track error.kind) {
+                            <div class="error-message">{{ error.message }}</div>
+                            }
+                        </div>
+                        }
+                        <div class="button-remove-holder">
+                            <button type="button" class="button button-remove"
+                                (click)="onRemoveLockedMelodyFragment(melody.beat().value(),melody.id().value())">X</button>
+                        </div>
+                    </div>
+                    }
+                </div>
             </fieldset>
         </div>
     </div>
@@ -190,4 +245,10 @@
 }
 @if (isAddingMelody) {
 <app-trap-add-melody (melodySelected)="onAddMelodyFragment($event)" (close)="onCloseAddMelody()" />
+}
+@if (isAddingLockedBase) {
+<app-trap-add-base (baseSelected)="onAddLockedBaseFragment($event)" (close)="onCloseAddLockedBase()" />
+}
+@if (isAddingLockedMelody) {
+<app-trap-add-melody (melodySelected)="onAddLockedMelodyFragment($event)" (close)="onCloseAddLockedMelody()" />
 }

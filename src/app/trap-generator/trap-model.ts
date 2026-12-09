@@ -9,8 +9,8 @@ export interface TrapRequest {
     notesProbabilities:TrapSimpleNoteRequest[],
     fragmentBases:TrapBaseFragmentRequest[],
     fragmentMelodies:TrapMelodyFragmentRequest[],
-    lockedBases:number[],
-    lockedMelodies:number[],
+    lockedBases:TrapLockedFragment[],
+    lockedMelodies:TrapLockedFragment[],
 
 }
 export interface TrapSimpleNoteRequest {
@@ -18,7 +18,7 @@ export interface TrapSimpleNoteRequest {
     probability: number,
 }
 export interface TrapBaseFragmentRequest {    
-    baseId : number
+    id : number
     probability: number,
 }
 export interface TrapMelodyFragmentRequest {
@@ -29,15 +29,15 @@ export const initialTrapData: TrapRequest =
 {
   "fragmentBases": [
     {
-      "baseId" : 2,
+      "id" : 2,
       "probability": 2
     },
     {
-      "baseId" : 3,
+      "id" : 3,
       "probability": 2
     },
     {
-      "baseId" : 7,
+      "id" : 7,
       "probability": 1
     }
   ],
@@ -81,19 +81,21 @@ export const initialTrapData: TrapRequest =
   "polyrhythms": "TwoToThree",
   "noMelody": false,
   "lockedBases": [
-    0,
-    0,
-    0,
-    0,0,0,0,0
+    {
+      id:1,
+      beat :1
+    }
   ],
   "lockedMelodies": [
-    0,
-    0,
-    0,
-    0,0,0,0,0
+    
   ]
 }
 export const initialTrapInstrumentData: TrapSimpleNoteRequest = {
     id: "39",
     probability: 1,
+}
+
+export interface TrapLockedFragment {
+  id:number,
+  beat:number,  
 }

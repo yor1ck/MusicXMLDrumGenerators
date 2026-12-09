@@ -19,15 +19,15 @@ export class TrapGenerator {  private http = inject(HttpClient);
     let dataPayload : TrapRequest= {
   "fragmentBases": [
     {
-      "baseId": 2,
+      "id": 2,
       "probability": 2
     },
     {
-      "baseId": 3,
+      "id": 3,
       "probability": 2
     },
     {
-      "baseId": 7,
+      "id": 7,
       "probability": 1
     }
   ],
@@ -71,20 +71,18 @@ export class TrapGenerator {  private http = inject(HttpClient);
   "polyrhythms": "TwoToThree",
   "noMelody": false,
   "lockedBases": [
-    0,
-    0,
-    0,
-    0,0,0,0,0
+    {
+      id:1,
+      beat :1
+    }
   ],
   "lockedMelodies": [
-    0,
-    0,
-    0,
-    0,0,0,0,0
+    
   ]
 };
    if(model){
       dataPayload = model;
+      console.log(JSON.stringify(model));
     }
     this.http
       .post('https://localhost:7013/trap', dataPayload, {

@@ -1,5 +1,5 @@
 import { Component, output, signal } from '@angular/core';
-import { initialTrapData, initialTrapInstrumentData, TrapBaseFragmentRequest, TrapMelodyFragmentRequest, TrapRequest } from '../trap-model';
+import { initialTrapData, initialTrapInstrumentData, TrapBaseFragmentRequest, TrapLockedFragment, TrapMelodyFragmentRequest, TrapRequest } from '../trap-model';
 import { form, FormField } from '@angular/forms/signals';
 import { TrapAddBase } from "../trap-add-base/trap-add-base";
 import { TrapFragment } from '../trap-fragments-model';
@@ -14,6 +14,8 @@ import { TrapAddMelody } from '../trap-add-melody/trap-add-melody';
 export class TrapForm {
   isAddingBase:boolean = false;
   isAddingMelody:boolean = false;
+  isAddingLockedBase:boolean = false;
+  isAddingLockedMelody:boolean = false;
   trapGeneratorModel = signal<TrapRequest>(initialTrapData);
   trapGeneratorForm = form(this.trapGeneratorModel);
   generatePreset =output<TrapRequest>();
@@ -39,8 +41,8 @@ export class TrapForm {
     }));
   }
 onAddBaseFragment(fragmentId:number){
-  let base :TrapBaseFragmentRequest = { baseId : fragmentId, probability : 1};
-  if(this.trapGeneratorModel().fragmentBases.some(b=>b.baseId===fragmentId))  {
+  let base :TrapBaseFragmentRequest = { id : fragmentId, probability : 1};
+  if(this.trapGeneratorModel().fragmentBases.some(b=>b.id===fragmentId))  {
     this.isAddingBase = false;
   }
   else{
@@ -50,9 +52,9 @@ onAddBaseFragment(fragmentId:number){
   }
 }
 onRemoveBaseFragment(fragmentId:number){
-  if(this.trapGeneratorModel().fragmentBases.some(b=>b.baseId===fragmentId)){
+  if(this.trapGeneratorModel().fragmentBases.some(b=>b.id===fragmentId)){
       this.trapGeneratorModel.update(preset => ({
-      ...preset , fragmentBases : preset.fragmentBases.filter((b) => b.baseId !== fragmentId)}));
+      ...preset , fragmentBases : preset.fragmentBases.filter((b) => b.id !== fragmentId)}));
   }
 }
 onAddMelodyFragment(fragmentId:number){
@@ -72,6 +74,30 @@ onRemoveMelodyFragment(fragmentId:number){
       ...preset , fragmentMelodies : preset.fragmentMelodies.filter((m) => m.id !== fragmentId)}));
   }
 }
+onAddLockedBaseFragment(fragmentId:number){
+  let base :TrapLockedFragment = { id : fragmentId, beat : 1};
+  this.trapGeneratorModel.update(preset => ({
+      ...preset , lockedBases : [...preset.lockedBases,base]}));
+  this.isAddingLockedBase = false;  
+}
+onRemoveLockedBaseFragment(beat:number,id:number){
+  if(this.trapGeneratorModel().lockedBases.some(b=>b.beat===beat && b.id === id)){
+      this.trapGeneratorModel.update(preset => ({
+      ...preset , lockedBases : preset.lockedBases.filter((b) => b.beat !== beat || b.id !== id)}));
+  }
+}
+onAddLockedMelodyFragment(fragmentId:number){
+  let melody :TrapLockedFragment = { id : fragmentId, beat : 1};
+  this.trapGeneratorModel.update(preset => ({
+      ...preset , lockedMelodies : [...preset.lockedMelodies,melody]}));
+  this.isAddingLockedMelody = false;  
+}
+onRemoveLockedMelodyFragment(beat:number,id:number){
+  if(this.trapGeneratorModel().lockedMelodies.some(m=>m.beat===beat && m.id === id)){
+      this.trapGeneratorModel.update(preset => ({
+      ...preset , lockedMelodies : preset.lockedMelodies.filter((m) => m.beat !== beat || m.id !== id)}));
+  }
+}
 onOpenAddBase(){
   this.isAddingBase = true;
 }
@@ -83,4 +109,17 @@ onOpenAddMelody(){
 }
 onCloseAddMelody(){
   this.isAddingMelody = false;
-}}
+}
+onOpenAddLockedBase(){
+  this.isAddingLockedBase = true;
+}
+onCloseAddLockedBase(){
+  this.isAddingLockedBase = false;
+}
+onOpenAddLockedMelody(){
+  this.isAddingLockedMelody = true;
+}
+onCloseAddLockedMelody(){
+  this.isAddingLockedMelody = false;
+}
+}
