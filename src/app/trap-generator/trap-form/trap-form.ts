@@ -1,5 +1,5 @@
 import { Component, output, signal } from '@angular/core';
-import { initialTrapData, initialTrapInstrumentData, TrapBaseFragmentRequest, TrapLockedFragment, TrapMelodyFragmentRequest, TrapRequest } from '../trap-model';
+import { initialTrapData, initialTrapInstrumentData, requestSchema, TrapBaseFragmentRequest, TrapLockedFragment, TrapMelodyFragmentRequest, TrapRequest } from '../trap-model';
 import { form, FormField } from '@angular/forms/signals';
 import { TrapAddBase } from "../trap-add-base/trap-add-base";
 import { TrapFragment } from '../trap-fragments-model';
@@ -17,7 +17,7 @@ export class TrapForm {
   isAddingLockedBase:boolean = false;
   isAddingLockedMelody:boolean = false;
   trapGeneratorModel = signal<TrapRequest>(initialTrapData);
-  trapGeneratorForm = form(this.trapGeneratorModel);
+  trapGeneratorForm = form(this.trapGeneratorModel,requestSchema);
   generatePreset =output<TrapRequest>();
   onSubmit() {
       if(!this.trapGeneratorForm().invalid()) {
