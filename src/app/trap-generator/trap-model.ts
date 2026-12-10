@@ -116,21 +116,23 @@ export const requestSchema = schema<TrapRequest>(rootPath => {
           message: 'You must choose at least one instrument.'}});
   applyEach(rootPath.lockedBases, (base)=>{
     validate(base.beat, ({ value , valueOf }) => {
-      if(value() <= (valueOf(rootPath.beatsCount) * valueOf(rootPath.measuresCount)) && value()>0){
+      let maxBeat = valueOf(rootPath.beatsCount) * valueOf(rootPath.measuresCount)
+      if(value() <= maxBeat && value()>0){
         return null;
       }
       return {
           kind: 'WrongBeat',
-          message: 'Beat must be greater than 0 and less than beats count multiply measures in partition count'}});
+          message: `Beat must be greater than 0 and less than ${maxBeat + 1}`}});
     });
       applyEach(rootPath.lockedMelodies, (melody)=>{
     validate(melody.beat, ({ value , valueOf }) => {
-      if(value() <= (valueOf(rootPath.beatsCount) * valueOf(rootPath.measuresCount)) && value()>0){
+      let maxBeat = valueOf(rootPath.beatsCount) * valueOf(rootPath.measuresCount)
+      if(value() <= maxBeat && value()>0){
         return null;
       }
       return {
           kind: 'WrongBeat',
-          message: 'Beat must be greater than 0 and less than beats count multiply measures in partition count'}});
+          message: `Beat must be greater than 0 and less than ${maxBeat + 1}`}});
     });
   });        
 

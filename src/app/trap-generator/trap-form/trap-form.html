@@ -116,12 +116,18 @@
                 </button>
                 <div class="trap-flex">
                     @for (base of trapGeneratorForm.fragmentBases; track $index ){
-                    <div class="fragment trap-flex">
-                        <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
-                        <div class="control">
-                            <label [for]="'base'+base.id().value()">Probability</label>
-                            <input type="number" [id]="'base'+base.id().value()"
-                                [formField]="trapGeneratorForm.fragmentBases[$index].probability" />
+                    <div class="fragment">
+                        <div class="trap-flex">
+                            <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
+                            <div class="control">
+                                <label [for]="'base'+base.id().value()">Probability</label>
+                                <input type="number" [id]="'base'+base.id().value()"
+                                    [formField]="trapGeneratorForm.fragmentBases[$index].probability" />
+                            </div>
+                            <div class="button-remove-holder">
+                                <button type="button" class="button button-remove"
+                                    (click)="onRemoveBaseFragment(base.id().value())">X</button>
+                            </div>
                         </div>
                         @let probabilityField = trapGeneratorForm.fragmentBases[$index].probability;
                         @if (probabilityField().invalid() && probabilityField().touched()) {
@@ -131,10 +137,6 @@
                             }
                         </div>
                         }
-                        <div class="button-remove-holder">
-                            <button type="button" class="button button-remove"
-                                (click)="onRemoveBaseFragment(base.id().value())">X</button>
-                        </div>
                     </div>
                     }
                 </div>
@@ -146,12 +148,18 @@
                 </button>
                 <div class="trap-flex">
                     @for (melody of trapGeneratorForm.fragmentMelodies; track $index ){
-                    <div class="fragment trap-flex">
-                        <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
-                        <div class="control">
-                            <label [for]="'melody'+melody.id().value()">Probability</label>
-                            <input type="number" [id]="'melody'+melody.id().value()"
-                                [formField]="trapGeneratorForm.fragmentMelodies[$index].probability" />
+                    <div class="fragment">
+                        <div class="trap-flex">
+                            <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
+                            <div class="control">
+                                <label [for]="'melody'+melody.id().value()">Probability</label>
+                                <input type="number" [id]="'melody'+melody.id().value()"
+                                    [formField]="trapGeneratorForm.fragmentMelodies[$index].probability" />
+                            </div>
+                            <div class="button-remove-holder">
+                                <button type="button" class="button button-remove"
+                                    (click)="onRemoveMelodyFragment(melody.id().value())">X</button>
+                            </div>
                         </div>
                         @let probabilityField = trapGeneratorForm.fragmentMelodies[$index].probability;
                         @if (probabilityField().invalid() && probabilityField().touched()) {
@@ -161,10 +169,6 @@
                             }
                         </div>
                         }
-                        <div class="button-remove-holder">
-                            <button type="button" class="button button-remove"
-                                (click)="onRemoveMelodyFragment(melody.id().value())">X</button>
-                        </div>
                     </div>
                     }
                 </div>
@@ -176,12 +180,18 @@
                 </button>
                 <div class="trap-flex">
                     @for (base of trapGeneratorForm.lockedBases; track $index ){
-                    <div class="fragment trap-flex">
-                        <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
-                        <div class="control">
-                            <label [for]="'base'+base.id().value()">Beat</label>
-                            <input type="number" [id]="'base'+base.id().value()"
-                                [formField]="trapGeneratorForm.lockedBases[$index].beat" />
+                    <div class="fragment">
+                        <div class="trap-flex">
+                            <img [src]="'images/trap/bases/'+ base.id().value() + '.png'" class="loop-img" />
+                            <div class="control">
+                                <label [for]="'base'+base.id().value()">Beat</label>
+                                <input type="number" [id]="'base'+base.id().value()"
+                                    [formField]="trapGeneratorForm.lockedBases[$index].beat" />
+                            </div>
+                            <div class="button-remove-holder">
+                                <button type="button" class="button button-remove"
+                                    (click)="onRemoveLockedBaseFragment(base.beat().value(),base.id().value())">X</button>
+                            </div>
                         </div>
                         @let beatField = trapGeneratorForm.lockedBases[$index].beat;
                         @if (beatField().invalid() && beatField().touched()) {
@@ -191,10 +201,6 @@
                             }
                         </div>
                         }
-                        <div class="button-remove-holder">
-                            <button type="button" class="button button-remove"
-                                (click)="onRemoveLockedBaseFragment(base.beat().value(),base.id().value())">X</button>
-                        </div>
                     </div>
                     }
                 </div>
@@ -206,12 +212,18 @@
                 </button>
                 <div class="trap-flex">
                     @for (melody of trapGeneratorForm.lockedMelodies; track $index ){
-                    <div class="fragment trap-flex">
-                        <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
-                        <div class="control">
-                            <label [for]="'melody'+melody.id().value()">Beat</label>
-                            <input type="number" [id]="'melody'+melody.id().value()"
-                                [formField]="trapGeneratorForm.lockedMelodies[$index].beat" />
+                    <div class="fragment">
+                        <div class="trap-flex">
+                            <img [src]="'images/trap/melodies/'+ melody.id().value() + '.png'" class="loop-img" />
+                            <div class="control">
+                                <label [for]="'melody'+melody.id().value()">Beat</label>
+                                <input type="number" [id]="'melody'+melody.id().value()"
+                                    [formField]="trapGeneratorForm.lockedMelodies[$index].beat" />
+                            </div>
+                            <div class="button-remove-holder">
+                                <button type="button" class="button button-remove"
+                                    (click)="onRemoveLockedMelodyFragment(melody.beat().value(),melody.id().value())">X</button>
+                            </div>
                         </div>
                         @let melodyField = trapGeneratorForm.lockedMelodies[$index].beat;
                         @if (melodyField().invalid() && melodyField().touched()) {
@@ -221,10 +233,6 @@
                             }
                         </div>
                         }
-                        <div class="button-remove-holder">
-                            <button type="button" class="button button-remove"
-                                (click)="onRemoveLockedMelodyFragment(melody.beat().value(),melody.id().value())">X</button>
-                        </div>
                     </div>
                     }
                 </div>
